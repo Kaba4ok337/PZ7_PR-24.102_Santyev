@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDrawerState
@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -120,12 +121,12 @@ internal fun Landing(
                     Features.forEachIndexed { index, feature ->
                         val click = if (index == 0) Modifier.clickable(onClick = onSchedule) else Modifier
                         Box(
-                            Modifier.fillMaxWidth().heightIn(min = 142.dp).clip(RoundedCornerShape(12.dp))
+                            Modifier.fillMaxWidth().heightIn(min = 164.dp).clip(RoundedCornerShape(12.dp))
                                 .background(Brush.linearGradient(listOf(Color(0xFFFF5480), Rose))).then(click),
                         ) {
                             Image(
                                 painterResource(feature.artwork), null,
-                                Modifier.align(Alignment.CenterEnd).fillMaxWidth(.43f).height(130.dp),
+                                Modifier.align(Alignment.CenterEnd).fillMaxWidth(.43f).height(148.dp),
                                 contentScale = ContentScale.Fit,
                             )
                             Column(
@@ -147,7 +148,13 @@ internal fun Landing(
                 ) {
                     Text("Statistics", color = Color.White, style = MaterialTheme.typography.labelMedium)
                     Text("Discover", color = Color.White, style = MaterialTheme.typography.labelMedium)
-                    OutlinedButton(onSchedule) { Text("Schedule Game", color = Color.White) }
+                    Box(
+                        Modifier.size(58.dp).clip(CircleShape).border(2.dp, Color.White, CircleShape)
+                            .clickable(role = Role.Button, onClick = onSchedule),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Image(painterResource(R.drawable.navigation_calendar), "Schedule Game", Modifier.size(30.dp))
+                    }
                     Text("Chat", color = Color.White, style = MaterialTheme.typography.labelMedium)
                     Text("Profile", color = Color.White, style = MaterialTheme.typography.labelMedium)
                 }
